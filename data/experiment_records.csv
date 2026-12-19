@@ -1,0 +1,22 @@
+batch_id,experiment_day_id,split,target_temp_c,date,container_id,flour_g,water_g,yeast_g,sample_dough_g,initial_dough_temp_c,T_avg_early,H0_mm,H_mid_mm,H_early_mm,R_mid,R_early,slope_early,T_target_min,status,notes
+PILOT30_01,PILOT-D01,pilot,30,,C01,100.0,55.0,1.00,100.0,,,,,,,,,,pending,Day 1 pilot calibration at 30C
+PILOT34_01,PILOT-D01,pilot,34,,C02,100.0,55.0,1.00,100.0,,,,,,,,,,pending,Day 1 pilot calibration at 34C (check if T_target < 45 min)
+DEV26_01,DEV-D01,train,26,,C01,100.0,55.0,1.00,100.0,,,,,,,,,,pending,
+DEV26_02,DEV-D01,train,26,,C02,100.0,55.0,1.00,100.0,,,,,,,,,,pending,
+DEV30_01,DEV-D02,train,30,,C01,100.0,55.0,1.00,100.0,,,,,,,,,,pending,
+DEV30_02,DEV-D02,train,30,,C02,100.0,55.0,1.00,100.0,,,,,,,,,,pending,
+DEV34_01,DEV-D03,train,34,,C01,100.0,55.0,1.00,100.0,,,,,,,,,,pending,
+DEV34_02,DEV-D03,train,34,,C02,100.0,55.0,1.00,100.0,,,,,,,,,,pending,
+DEV26_03,DEV-D04,train,26,,C02,100.0,55.0,1.00,100.0,,,,,,,,,,pending,Swap container position vs DEV-D01
+DEV26_04,DEV-D04,train,26,,C01,100.0,55.0,1.00,100.0,,,,,,,,,,pending,Swap container position vs DEV-D01
+DEV30_03,DEV-D05,train,30,,C02,100.0,55.0,1.00,100.0,,,,,,,,,,pending,Swap container position vs DEV-D02
+DEV30_04,DEV-D05,train,30,,C01,100.0,55.0,1.00,100.0,,,,,,,,,,pending,Swap container position vs DEV-D02
+DEV34_03,DEV-D06,train,34,,C02,100.0,55.0,1.00,100.0,,,,,,,,,,pending,Swap container position vs DEV-D03
+DEV34_04,DEV-D06,train,34,,C01,100.0,55.0,1.00,100.0,,,,,,,,,,pending,Swap container position vs DEV-D03
+TEST26_01,TEST-D01,test,26,,C01,100.0,55.0,1.00,100.0,,,,,,,,,,pending,Independent holdout test (predict at t_pred before observing T_target)
+TEST26_02,TEST-D01,test,26,,C02,100.0,55.0,1.00,100.0,,,,,,,,,,pending,Independent holdout test
+TEST30_01,TEST-D02,test,30,,C01,100.0,55.0,1.00,100.0,,,,,,,,,,pending,Independent holdout test
+TEST30_02,TEST-D02,test,30,,C02,100.0,55.0,1.00,100.0,,,,,,,,,,pending,Independent holdout test
+TEST34_01,TEST-D03,test,34,,C01,100.0,55.0,1.00,100.0,,,,,,,,,,pending,Independent holdout test
+TEST34_02,TEST-D03,test,34,,C02,100.0,55.0,1.00,100.0,,,,,,,,,,pending,Independent holdout test
+HOME_01,HOME-D01,home_val,30,,C01,300.0,165.0,3.00,100.0,,,,,,,,,,pending,Day 12 real mantou validation (100g cup + 300g main dough)

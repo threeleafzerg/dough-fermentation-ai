@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+.vscode/
+
+# Raw large video files (keep curated photos only)
+*.mp4
+*.mov
+*.avi
