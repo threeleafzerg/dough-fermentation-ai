@@ -1,0 +1,187 @@
+{
+  "model_version": "v0.1-demo-synthetic",
+  "is_demo_weights": true,
+  "data_source": "data/demo_sample_data.csv",
+  "created_at": "2026-12-18",
+  "target_ratio": 1.8,
+  "mid_minutes": 10.0,
+  "window_minutes": 20.0,
+  "valid_temp_range_c": [
+    24.0,
+    36.0
+  ],
+  "feature_names": [
+    "T_avg_early",
+    "R_early",
+    "slope_early"
+  ],
+  "scaler_mean": [
+    30.0,
+    1.185662,
+    0.011175
+  ],
+  "scaler_scale": [
+    3.257811,
+    0.055723,
+    0.003028
+  ],
+  "weights": [
+    -6.502791,
+    -3.285007,
+    -8.526408
+  ],
+  "bias": 53.725,
+  "alpha": 0.1,
+  "cv_results": {
+    "0.1": 2.1308,
+    "1.0": 2.2397,
+    "10.0": 5.3529
+  },
+  "train_count": 12,
+  "cv_mae_minutes": 2.1308,
+  "baselines": {
+    "fixed_median": 70.85,
+    "temp_lookup": {
+      "26": 96.1,
+      "30": 70.85,
+      "34": 52.75
+    }
+  },
+  "evaluation_summary": {
+    "test_count": 6,
+    "valid_counts": {
+      "A_fixed": 6,
+      "B_temp_lookup": 6,
+      "C_linear_rate": 6,
+      "D_ridge": 6
+    },
+    "mae_by_method": {
+      "A_fixed": 15.45,
+      "B_temp_lookup": 4.3167,
+      "C_linear_rate": 6.9572,
+      "D_ridge": 1.3443
+    },
+    "bias_by_method": {
+      "A_fixed": -2.7333,
+      "B_temp_lookup": -0.35,
+      "C_linear_rate": 6.9572,
+      "D_ridge": 0.108
+    },
+    "max_error_by_method": {
+      "A_fixed": 29.95,
+      "B_temp_lookup": 6.6,
+      "C_linear_rate": 20.0182,
+      "D_ridge": 2.1979
+    },
+    "per_batch": [
+      {
+        "batch_id": "TEST26_01",
+        "target_temp_c": 26.0,
+        "T_avg_early": 25.8,
+        "actual_min": 100.8,
+        "predictions_min": {
+          "A_fixed": 70.85,
+          "B_temp_lookup": 96.1,
+          "C_linear_rate": 120.818,
+          "D_ridge": 98.794
+        },
+        "errors_min": {
+          "A_fixed": -29.95,
+          "B_temp_lookup": -4.7,
+          "C_linear_rate": 20.018,
+          "D_ridge": -2.006
+        }
+      },
+      {
+        "batch_id": "TEST26_02",
+        "target_temp_c": 26.0,
+        "T_avg_early": 26.4,
+        "actual_min": 89.5,
+        "predictions_min": {
+          "A_fixed": 70.85,
+          "B_temp_lookup": 96.1,
+          "C_linear_rate": 94.5,
+          "D_ridge": 90.083
+        },
+        "errors_min": {
+          "A_fixed": -18.65,
+          "B_temp_lookup": 6.6,
+          "C_linear_rate": 5.0,
+          "D_ridge": 0.583
+        }
+      },
+      {
+        "batch_id": "TEST30_01",
+        "target_temp_c": 30.0,
+        "T_avg_early": 29.7,
+        "actual_min": 76.8,
+        "predictions_min": {
+          "A_fixed": 70.85,
+          "B_temp_lookup": 70.85,
+          "C_linear_rate": 83.75,
+          "D_ridge": 78.998
+        },
+        "errors_min": {
+          "A_fixed": -5.95,
+          "B_temp_lookup": -5.95,
+          "C_linear_rate": 6.95,
+          "D_ridge": 2.198
+        }
+      },
+      {
+        "batch_id": "TEST30_02",
+        "target_temp_c": 30.0,
+        "T_avg_early": 30.3,
+        "actual_min": 66.9,
+        "predictions_min": {
+          "A_fixed": 70.85,
+          "B_temp_lookup": 70.85,
+          "C_linear_rate": 67.3,
+          "D_ridge": 68.033
+        },
+        "errors_min": {
+          "A_fixed": 3.95,
+          "B_temp_lookup": 3.95,
+          "C_linear_rate": 0.4,
+          "D_ridge": 1.133
+        }
+      },
+      {
+        "batch_id": "TEST34_01",
+        "target_temp_c": 34.0,
+        "T_avg_early": 33.7,
+        "actual_min": 56.1,
+        "predictions_min": {
+          "A_fixed": 70.85,
+          "B_temp_lookup": 52.75,
+          "C_linear_rate": 61.5,
+          "D_ridge": 56.543
+        },
+        "errors_min": {
+          "A_fixed": 14.75,
+          "B_temp_lookup": -3.35,
+          "C_linear_rate": 5.4,
+          "D_ridge": 0.443
+        }
+      },
+      {
+        "batch_id": "TEST34_02",
+        "target_temp_c": 34.0,
+        "T_avg_early": 34.1,
+        "actual_min": 51.4,
+        "predictions_min": {
+          "A_fixed": 70.85,
+          "B_temp_lookup": 52.75,
+          "C_linear_rate": 55.375,
+          "D_ridge": 49.697
+        },
+        "errors_min": {
+          "A_fixed": 19.45,
+          "B_temp_lookup": 1.35,
+          "C_linear_rate": 3.975,
+          "D_ridge": -1.703
+        }
+      }
+    ]
+  }
+}
