@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dough-fermentation-ai | 家庭面团发酵时间预测导引站</title>
+  <style>
+    :root {
+      --navy: #1B365D;
+      --navy-dark: #102442;
+      --gold: #D97706;
+      --gold-soft: #FEF3C7;
+      --teal: #2A9D8F;
+      --teal-soft: #CCFBF1;
+      --slate: #475569;
+      --ink: #0F172A;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.68;
+    }
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(27, 54, 93, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--gold);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+    }
+    .brand span { color: #FDE68A; font-weight: 500; font-size: 0.88rem; margin-left: 8px; }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+    }
+    .nav-links a {
+      color: #E2E8F0;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, #234B7A 100%);
+      color: #FFFFFF;
+      padding: 52px 20px 48px;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.22);
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      color: #FDE68A;
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0 0 24px;
+      max-width: 780px;
+      color: #CBD5E1;
+      font-size: 1.02rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi strong { display: block; font-size: 1.35rem; color: #FDE68A; }
+    .kpi span { font-size: 0.84rem; color: #E2E8F0; }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    section {
+      margin-bottom: 44px;
+      scroll-margin-top: 74px;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--navy);
+    }
+    .sec-head .sec-sub {
+      color: var(--slate);
+      font-size: 0.9rem;
+    }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: var(--navy);
+    }
+    .card p, .card li { color: var(--slate); font-size: 0.94rem; }
+    .card ul { margin: 8px 0 0; padding-left: 18px; }
+    .card li { margin-bottom: 5px; }
+
+    /* Reference Links */
+    .ref-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--navy);
+      color: var(--navy);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--navy); color: #FFFFFF; text-decoration: none; }
+    .btn-primary { background: var(--navy); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--navy-dark); }
+    .btn-gold { border-color: var(--gold); color: #92400E; background: var(--gold-soft); }
+    .btn-gold:hover { background: var(--gold); color: #FFFFFF; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #FFFFFF;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #F1F5F9; color: var(--navy); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Schedule Pills */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .week-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .week-box.highlight { border-top-color: var(--gold); }
+    .week-box h4 { margin: 0 0 10px; color: var(--navy); font-size: 1rem; }
+    .day-item {
+      font-size: 0.87rem;
+      color: var(--slate);
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .day-item:last-child { border-bottom: none; }
+    .day-item strong { color: var(--ink); }
+
+    /* Charts */
+    .chart-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .chart-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+    .chart-cap {
+      font-size: 0.85rem;
+      color: var(--slate);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Live Predictor */
+    .predictor-shell {
+      background: #FFFFFF;
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(27, 54, 93, 0.09);
+    }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .badge-demo { background: var(--gold-soft); color: #92400E; border: 1px solid #F59E0B; }
+    .badge-real { background: var(--teal-soft); color: #115E59; border: 1px solid var(--teal); }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .preset-btn {
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .preset-btn:hover { background: #E2E8F0; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+    .field small { display: block; color: var(--slate); font-size: 0.77rem; margin-top: 3px; }
+    .derived-strip {
+      background: #F1F5F9;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: var(--navy);
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .m-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #F8FAFC;
+    }
+    .m-card.primary {
+      border: 2px solid var(--navy);
+      background: #EFF6FF;
+    }
+    .m-card .m-title { font-size: 0.84rem; font-weight: 700; color: var(--slate); }
+    .m-card.primary .m-title { color: var(--navy); }
+    .m-card .m-val { font-size: 1.45rem; font-weight: 800; color: var(--navy); margin: 4px 0; }
+    .m-card .m-sub { font-size: 0.82rem; color: var(--slate); }
+
+    /* Contribution Bars */
+    .contrib-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .contrib-row {
+      display: grid;
+      grid-template-columns: 165px 1fr 82px;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+      font-size: 0.86rem;
+    }
+    .bar-track {
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s;
+    }
+    .warn-box {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--danger-soft);
+      border: 1px solid #FCA5A5;
+      color: #991B1B;
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      color: var(--slate);
+      font-size: 0.86rem;
+      background: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="brand">dough-fermentation-ai <span>4周寒假科创导引站</span></div>
+    <div class="nav-links">
+      <a href="#getting-started">入门导览</a>
+      <a href="#materials">实验材料</a>
+      <a href="#protocol">实验步骤</a>
+      <a href="#summary">实验总结</a>
+      <a href="#ai-predictor">AI与预测器</a>
+      <a href="#paper-ppt">论文与PPT</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">上海高中综合素质评价 · 生物 × 物理 × 可解释 AI</div>
+    <h1>家庭面团发酵时间预测：基于温度与早期膨胀的低成本方法</h1>
+    <p>
+      用透明直壁方杯、普通手机与 3 特征闭式岭回归（Ridge），在 <strong>4 周寒假（12 个实验日 × ≤2 小时）</strong> 内完成从控制变量采样、防泄露建模、权重固化到真实蒸白馒头的全流程可复现研究。
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi"><strong>4 周 / 12 天</strong><span>每周 3 天，每次 ≤ 2 小时</span></div>
+      <div class="kpi"><strong>26 / 30 / 34℃</strong><span>高效三档温控，杜绝漫长等待</span></div>
+      <div class="kpi"><strong>12 建 + 6 测</strong><span>独立和面 + 全新 3 天盲测</span></div>
+      <div class="kpi"><strong>4 个可解释参数</strong><span>规律固化于 model_weights.json</span></div>
+      <div class="kpi"><strong>~620–825 元</strong><span>一步到位精简家庭采购</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Section 1: Getting Started -->
+  <section id="getting-started">
+    <div class="sec-head">
+      <h2>1. 入门导览（Getting Started）</h2>
+      <span class="sec-sub">1 分钟看懂课题核心逻辑与全仓库导航</span>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>解决什么真实问题？</h3>
+        <p>白馒头制作中，第一次发酵受室温和酵母活性影响极大。本项目在面团发酵仅 <strong>20 分钟</strong> 时，利用早期温度与膨胀表现动态预测达到目标高度比（<strong>R = 1.80</strong>）还需多久，帮助家庭初学者合理安排时间。</p>
+      </div>
+      <div class="card">
+        <h3>为什么适合高中综评？</h3>
+        <p>不盲目吹捧黑盒深度网络，而是完整落实 <strong>单一控制变量 → 防同日泄露的 LOGO 交叉验证 → 4 方法公平对比 → 实蒸验证与局限反思</strong>，所有记录、代码与权重透明开源可追溯。</p>
+      </div>
+      <div class="card">
+        <h3>如何使用本导引页？</h3>
+        <p>下方按 <strong>材料 → 步骤 → 总结 → AI 预测器 → 论文/PPT</strong> 依次展开。每个板块提供核心精炼摘要，并附直达仓库内对应文档、CSV 表格与 Python 脚本的链接。</p>
+      </div>
+    </div>
+    <div class="ref-row">
+      <a class="btn btn-primary" href="#ai-predictor">直接体验在线预测器</a>
+      <a class="btn" href="README.md">仓库总览 README.md</a>
+      <a class="btn" href="docs/superpowers/specs/2026-12-18-dough-fermentation-ai-design.md">完整设计规格书</a>
+    </div>
+  </section>
+
+  <!-- Section 2: Materials & Procurement -->
+  <section id="materials">
+    <div class="sec-head">
+      <h2>2. 实验材料篇（Materials &amp; Procurement）</h2>
+      <span class="sec-sub">寒假前 2–3 周一步到位采购 · 复用家中已有厨房秤/手机/蒸锅</span>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>类别</th><th>核心物品与关键验收规格</th><th>数量</th><th>预估(元)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>核心设备</strong></td><td>小型透明窗恒温发酵箱（25–40℃可调、正面有观察窗能侧拍两杯、定时 ≥ 3h）</td><td>1 台</td><td>260–350</td></tr>
+            <tr><td><strong>精密称量</strong></td><td>0.01g 精密电子小秤（带校准砝码，专门精确称量 1.00g 酵母）</td><td>1 台</td><td>35–45</td></tr>
+            <tr><td><strong>观测容器</strong></td><td>400–500 mL 食品级透明直壁方形储物盒（上下等宽无锥度，平面壁无畸变）</td><td>4 个</td><td>45–60</td></tr>
+            <tr><td><strong>测温双件</strong></td><td>外置探头温度记录仪（1 分钟间隔导 CSV）+ 0.1℃ 探针食品温度计</td><td>各 1</td><td>140–190</td></tr>
+            <tr><td><strong>固定成像</strong></td><td>桌面手机支架 + 小 LED 补光灯 + 黑色哑光卡纸 + 透明毫米刻度尺贴纸</td><td>1 套</td><td>75–100</td></tr>
+            <tr><td><strong>实验原料</strong></td><td>金沙河家用小麦粉 2.5kg×2（同批号）+ 安琪普通干酵母 5g×20 袋 + 5L 纯净水</td><td>1 套</td><td>65–80</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:12px;"><strong>避坑提醒</strong>：最容易买错的是<strong>无透明窗的设备</strong>与<strong>上宽下窄的圆杯</strong>；家里已有厨房秤请先确认最小刻度是否为 0.1g。</p>
+      <div class="ref-row">
+        <a class="btn btn-primary" href="docs/01_procurement_list.md">查看完整采购清单与淘宝/京东搜索词</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Experiment Protocol -->
+  <section id="protocol">
+    <div class="sec-head">
+      <h2>3. 实验步骤篇（4-Week × 12-Day Protocol）</h2>
+      <span class="sec-sub">固定配方：100.0g 面粉 + 55.0g 纯净水 + 1.00g 酵母（0 糖）· 单日 ≤ 2 小时</span>
+    </div>
+    <div class="week-grid">
+      <div class="week-box">
+        <h4>第 1 周 · 联调与建模起步</h4>
+        <div class="day-item"><strong>Day 1</strong>：器材联调 + 30/34℃ 试做，锁定预测时刻（20 或 16 min）</div>
+        <div class="day-item"><strong>Day 2</strong>：建模 #1（26℃ × 2 批独立和面）</div>
+        <div class="day-item"><strong>Day 3</strong>：建模 #2（30℃ × 2 批独立和面）</div>
+      </div>
+      <div class="week-box">
+        <h4>第 2 周 · 建模主力采集</h4>
+        <div class="day-item"><strong>Day 4</strong>：建模 #3（34℃ × 2 批）</div>
+        <div class="day-item"><strong>Day 5</strong>：建模 #4（26℃ × 2 批，左右杯位对调）</div>
+        <div class="day-item"><strong>Day 6</strong>：建模 #5（30℃ × 2 批，左右杯位对调）</div>
+      </div>
+      <div class="week-box highlight">
+        <h4>第 3 周 · 锁死权重与盲测</h4>
+        <div class="day-item"><strong>Day 7</strong>：建模 #6（34℃ × 2 批，12 批齐备）</div>
+        <div class="day-item"><strong>Day 8</strong>：<strong>AI 建模日</strong> — 跑脚本冻结 <code>model_weights.json</code></div>
+        <div class="day-item"><strong>Day 9</strong>：独立检验 #1（26℃ × 2 批实时预测）</div>
+      </div>
+      <div class="week-box highlight">
+        <h4>第 4 周 · 检验收尾与实蒸</h4>
+        <div class="day-item"><strong>Day 10</strong>：独立检验 #2（30℃ × 2 批实时预测）</div>
+        <div class="day-item"><strong>Day 11</strong>：独立检验 #3（34℃ × 2 批 + 生成图表）</div>
+        <div class="day-item"><strong>Day 12</strong>：<strong>实蒸白馒头</strong>（300g 大团验证 + 写报告）</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <h3>单日 2 小时双杯并行 SOP 摘要</h3>
+      <p>提前 20 min 预热箱体 → <strong>0–15 min</strong> 间隔 10 分钟独立揉好两批 100g 面团并拍各自 t=0 → <strong>15–110 min</strong> 手机每 2 分钟自动连拍、记录仪每 1 分钟记温（核查 t=10/20 关键帧，两杯跨过 R=1.80 后多拍 2 张）→ <strong>110–120 min</strong> 清洗归档填表。</p>
+      <div class="ref-row">
+        <a class="btn btn-primary" href="docs/02_experiment_protocol.md">查看完整 4 周实验操作手册</a>
+        <a class="btn" href="data/photo_heights_template.csv">五点高度读数模板 CSV</a>
+        <a class="btn" href="assets/photos/README.md">照片命名与隐私规范</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Data & Results Summary -->
+  <section id="summary">
+    <div class="sec-head">
+      <h2>4. 实验总结篇（Data &amp; Visual Results）</h2>
+      <span class="sec-sub">下方 4 张图表由 Python 脚本自动生成；寒假实测替换 CSV 后一键重绘自动去除 DEMO 水印</span>
+    </div>
+    <div class="grid-2">
+      <div class="chart-card">
+        <img src="assets/charts/temp_vs_fermentation_time.png" alt="Temperature vs Fermentation Time" />
+        <div class="chart-cap">图 1：26/30/34℃ 早期温度与达到 R=1.80 耗时的定量关系</div>
+      </div>
+      <div class="chart-card">
+        <img src="assets/charts/method_mae_comparison.png" alt="Four Method MAE Comparison" />
+        <div class="chart-cap">图 2：A 固定计时 / B 温度查表 / C 速度外推 / D 物理 Ridge 盲测误差对比</div>
+      </div>
+      <div class="chart-card">
+        <img src="assets/charts/prediction_parity.png" alt="Predicted vs Actual Parity" />
+        <div class="chart-cap">图 3：独立检验集预测时间 vs 实际时间散点（含 ±5 min 参考带）</div>
+      </div>
+      <div class="chart-card">
+        <img src="assets/charts/ridge_weights.png" alt="Ridge Standardized Weights" />
+        <div class="chart-cap">图 4：标准化 Ridge 权重（三个负权重直白体现发酵物理规律）</div>
+      </div>
+    </div>
+    <div class="ref-row">
+      <a class="btn btn-primary" href="docs/03_experiment_summary.md">查看实验数据总结与实蒸记录表</a>
+      <a class="btn" href="data/experiment_records.csv">正式实验主记录表 CSV（21行空白）</a>
+      <a class="btn" href="data/demo_sample_data.csv">合成调试数据 CSV</a>
+    </div>
+  </section>
+
+  <!-- Section 5: AI Application & Live Predictor -->
+  <section id="ai-predictor">
+    <div class="sec-head">
+      <h2>5. AI 应用与在线发酵预测器（Physics-Informed Ridge）</h2>
+      <span class="sec-sub">浏览器直接加载 models/model_weights.json 实时推理 · 与 Python CLI 数学 100% 一致</span>
+    </div>
+
+    <div class="predictor-shell">
+      <div class="status-bar">
+        <div>
+          <strong style="color:var(--navy); font-size:1.05rem;">家庭面团发酵剩余时间实时预测器</strong>
+          <span id="modelMeta" style="color:var(--slate); font-size:0.86rem; margin-left:8px;"></span>
+        </div>
+        <span id="weightBadge" class="badge badge-demo">加载权重中...</span>
+      </div>
+
+      <div class="preset-row">
+        <span style="font-size:0.84rem; color:var(--slate); align-self:center;">快速体验示例：</span>
+        <button class="preset-btn" onclick="applyPreset(26.0, 32.0, 33.4, 35.8, 20)">26℃ 偏凉慢发示例</button>
+        <button class="preset-btn" onclick="applyPreset(30.0, 32.0, 34.2, 37.8, 22)">30℃ 标准发酵示例 (延迟2m读图)</button>
+        <button class="preset-btn" onclick="applyPreset(34.0, 31.8, 35.1, 39.8, 20)">34℃ 温暖快发示例</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="inTemp">前 20min 平均空气温度 (℃)</label>
+          <input id="inTemp" type="number" step="0.1" value="30.0" />
+          <small>有效建模区间：24–36℃</small>
+        </div>
+        <div class="field">
+          <label for="inH0">初始平均高度 H0 (mm)</label>
+          <input id="inH0" type="number" step="0.1" value="32.0" />
+          <small>t = 0 min 五点均值</small>
+        </div>
+        <div class="field">
+          <label for="inHMid">第 10min 平均高度 (mm)</label>
+          <input id="inHMid" type="number" step="0.1" value="34.2" />
+          <small>用于计算膨胀速率 s</small>
+        </div>
+        <div class="field">
+          <label for="inHEarly">第 20min 平均高度 (mm)</label>
+          <input id="inHEarly" type="number" step="0.1" value="37.8" />
+          <small>用于计算 R_20 与 s</small>
+        </div>
+        <div class="field">
+          <label for="inElapsed">当前实际已过时间 (min)</label>
+          <input id="inElapsed" type="number" step="0.5" value="22.0" />
+          <small>如实扣除人工读图延迟</small>
+        </div>
+      </div>
+
+      <div class="derived-strip" id="derivedStrip"></div>
+
+      <div class="method-grid">
+        <div class="m-card primary">
+          <div class="m-title">D. 物理特征 Ridge（主 AI 模型）</div>
+          <div class="m-val" id="outDTotal">--</div>
+          <div class="m-sub" id="outDSub">--</div>
+        </div>
+        <div class="m-card">
+          <div class="m-title">B. 按温度查表（基准对照）</div>
+          <div class="m-val" id="outBTotal">--</div>
+          <div class="m-sub" id="outBSub">--</div>
+        </div>
+        <div class="m-card">
+          <div class="m-title">C. 当前速度外推（线性对照）</div>
+          <div class="m-val" id="outCTotal">--</div>
+          <div class="m-sub" id="outCSub">--</div>
+        </div>
+        <div class="m-card">
+          <div class="m-title">A. 固定计时（菜谱中位数）</div>
+          <div class="m-val" id="outATotal">--</div>
+          <div class="m-sub" id="outASub">--</div>
+        </div>
+      </div>
+
+      <div class="contrib-box">
+        <div style="font-weight:700; color:var(--navy); font-size:0.92rem; margin-bottom:6px;">
+          Ridge 权重可解释性拆解（相对基准剩余时间 <span id="biasText">--</span> 分钟的加减项）：
+        </div>
+        <div id="contribBars"></div>
+      </div>
+
+      <div class="warn-box" id="warnBox"></div>
+    </div>
+
+    <div class="ref-row">
+      <a class="btn btn-primary" href="docs/04_ai_methodology.md">查看 AI 原理与闭式岭回归说明</a>
+      <a class="btn" href="models/model_weights.json">查看原始权重 JSON 文件</a>
+      <a class="btn" href="src/train_model.py">训练源码 train_model.py</a>
+      <a class="btn" href="src/predict.py">命令行预测 predict.py</a>
+      <a class="btn" href="tests/test_pipeline.py">单元测试 test_pipeline.py</a>
+    </div>
+  </section>
+
+  <!-- Section 6: Paper & Defense PPT -->
+  <section id="paper-ppt">
+    <div class="sec-head">
+      <h2>6. 论文与答辩展示篇（Paper &amp; Defense PPT）</h2>
+      <span class="sec-sub">上海高中综合素质评价课题报告 + 14 页答辩演示文稿 + 高频追问准备</span>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>综评课题研究论文（3500–5000 字模板）</h3>
+        <ul>
+          <li>严格遵循学术规范：摘要 → 问题提出与 2003/2020/2025 文献对比 → 控制变量与测量 → 12+6 数据与权重解读 → 实蒸验证 → 误差与局限反思。</li>
+          <li>诚实界定边界：不宣称“首创图像监测”，不夸大高度比为三维体积，可同步用于校/区级评优或青少年科创竞赛投稿。</li>
+        </ul>
+        <div class="ref-row">
+          <a class="btn btn-primary" href="docs/05_research_paper_template.md">打开论文模板 Markdown</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>14 页答辩演示 PPT &amp; 面试追问清单</h3>
+        <ul>
+          <li>6–8 分钟标准答辩节奏，自动嵌入 4 张高清实验图表，并预留 Day 1 装置实拍与 Day 12 蒸馒头切面替换位。</li>
+          <li>配套 <strong>8 道上海综评面试高频追问标准答法</strong>（涵盖小样本选型、防同日数据泄露、高度 vs 体积、家长协助边界等）。</li>
+        </ul>
+        <div class="ref-row">
+          <a class="btn btn-gold" href="presentation/defense_deck.pptx">下载 14 页答辩 PPT</a>
+          <a class="btn" href="docs/06_defense_slides_outline.md">查看逐页讲稿与 8 大追问</a>
+          <a class="btn" href="presentation/build_defense_deck.py">PPT 自动生成脚本</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>dough-fermentation-ai</strong> · 开源可复现高中科创项目 · All filenames in English ·
+  <a href="https://github.com/threeleafzerg/dough-fermentation-ai" target="_blank" rel="noopener">GitHub Repository</a>
+</footer>
+
+<script>
+  // Inline fallback synced with models/model_weights.json for offline file:// viewing
+  const FALLBACK_WEIGHTS = {
+    "model_version": "v0.1-demo-synthetic",
+    "is_demo_weights": true,
+    "data_source": "data/demo_sample_data.csv",
+    "created_at": "2026-12-18",
+    "target_ratio": 1.8,
+    "mid_minutes": 10.0,
+    "window_minutes": 20.0,
+    "valid_temp_range_c": [24.0, 36.0],
+    "feature_names": ["T_avg_early", "R_early", "slope_early"],
+    "scaler_mean": [30.0, 1.185662, 0.011175],
+    "scaler_scale": [3.257811, 0.055723, 0.003028],
+    "weights": [-6.502791, -3.285007, -8.526408],
+    "bias": 53.725,
+    "alpha": 0.1,
+    "cv_mae_minutes": 2.1308,
+    "baselines": {
+      "fixed_median": 70.85,
+      "temp_lookup": { "26": 96.1, "30": 70.85, "34": 52.75 }
+    }
+  };
+
+  let ACTIVE_WEIGHTS = FALLBACK_WEIGHTS;
+
+  function lookupTemp(tempC, table) {
+    const keys = Object.keys(table);
+    let bestKey = keys[0];
+    let bestDist = Math.abs(parseFloat(bestKey) - tempC);
+    for (const k of keys) {
+      const d = Math.abs(parseFloat(k) - tempC);
+      if (d < bestDist) { bestDist = d; bestKey = k; }
+    }
+    return Number(table[bestKey]);
+  }
+
+  function applyPreset(temp, h0, hMid, hEarly, elapsed) {
+    document.getElementById("inTemp").value = temp;
+    document.getElementById("inH0").value = h0;
+    document.getElementById("inHMid").value = hMid;
+    document.getElementById("inHEarly").value = hEarly;
+    document.getElementById("inElapsed").value = elapsed;
+    updatePrediction();
+  }
+
+  function updatePrediction() {
+    const w = ACTIVE_WEIGHTS;
+    const temp = parseFloat(document.getElementById("inTemp").value);
+    const h0 = parseFloat(document.getElementById("inH0").value);
+    const hMid = parseFloat(document.getElementById("inHMid").value);
+    const hEarly = parseFloat(document.getElementById("inHEarly").value);
+    const elapsed = parseFloat(document.getElementById("inElapsed").value);
+
+    if (!isFinite(temp) || !isFinite(h0) || h0 <= 0 || !isFinite(hMid) || !isFinite(hEarly) || !isFinite(elapsed)) {
+      return;
+    }
+
+    const win = Number(w.window_minutes);
+    const mid = Number(w.mid_minutes);
+    const targetR = Number(w.target_ratio);
+    const rMid = hMid / h0;
+    const rEarly = hEarly / h0;
+    const slope = (rEarly - rMid) / (win - mid);
+    const hDelta = hEarly - hMid;
+
+    document.getElementById("derivedStrip").innerHTML =
+      `<span><strong>R_10</strong> = ${rMid.toFixed(3)}</span>` +
+      `<span><strong>R_20</strong> = ${rEarly.toFixed(3)}</span>` +
+      `<span><strong>膨胀速率 s</strong> = ${slope.toFixed(4)} /min</span>` +
+      `<span><strong>高度增量 ΔH</strong> = ${hDelta.toFixed(1)} mm</span>` +
+      `<span><strong>目标终点</strong> R = ${targetR.toFixed(2)}</span>`;
+
+    const predA = Number(w.baselines.fixed_median);
+    const predB = lookupTemp(temp, w.baselines.temp_lookup);
+
+    let predC = null;
+    let cNote = "";
+    if (slope > 0 && hDelta >= 2.0) {
+      const candC = win + (targetR - rEarly) / slope;
+      if (candC >= win && candC <= 240.0) {
+        predC = candC;
+      } else {
+        cNote = `外推值 ${candC.toFixed(1)} min 超出 [20, 240] 范围`;
+      }
+    } else {
+      cNote = "ΔH < 2.0 mm 或速率 ≤ 0，无法外推";
+    }
+
+    const x = [temp, rEarly, slope];
+    const labels = ["早期平均温度 T_avg", "第20分钟高度比 R_20", "早期膨胀速率 slope"];
+    const contribs = [];
+    let remD = Number(w.bias);
+    for (let i = 0; i < 3; i++) {
+      const c = Number(w.weights[i]) * ((x[i] - Number(w.scaler_mean[i])) / Number(w.scaler_scale[i]));
+      contribs.push({ label: labels[i], val: c });
+      remD += c;
+    }
+    const candD = win + remD;
+    const dValid = remD >= 0 && candD <= 240.0;
+
+    function fmtWait(total) {
+      const remNow = Math.max(0, total - elapsed);
+      return `从现在 (t=${elapsed.toFixed(0)}m) 起还需约 ${remNow.toFixed(1)} 分钟`;
+    }
+
+    document.getElementById("outATotal").textContent = `${predA.toFixed(1)} min`;
+    document.getElementById("outASub").textContent = fmtWait(predA);
+    document.getElementById("outBTotal").textContent = `${predB.toFixed(1)} min`;
+    document.getElementById("outBSub").textContent = fmtWait(predB);
+
+    if (predC !== null) {
+      document.getElementById("outCTotal").textContent = `${predC.toFixed(1)} min`;
+      document.getElementById("outCSub").textContent = fmtWait(predC);
+    } else {
+      document.getElementById("outCTotal").textContent = "无效";
+      document.getElementById("outCSub").textContent = cNote;
+    }
+
+    if (dValid) {
+      document.getElementById("outDTotal").textContent = `${candD.toFixed(1)} min`;
+      document.getElementById("outDSub").textContent = fmtWait(candD) + "（建议提前检查面团）";
+    } else {
+      document.getElementById("outDTotal").textContent = "超出有效界";
+      document.getElementById("outDSub").textContent = `原始值 ${candD.toFixed(1)}m 异常，建议参考方法 B (${predB.toFixed(1)}m)`;
+    }
+
+    document.getElementById("biasText").textContent = Number(w.bias).toFixed(1);
+    const maxAbs = Math.max(10, ...contribs.map(c => Math.abs(c.val)));
+    document.getElementById("contribBars").innerHTML = contribs.map(c => {
+      const pct = Math.min(100, (Math.abs(c.val) / maxAbs) * 100);
+      const color = c.val <= 0 ? "#2A9D8F" : "#D97706";
+      const sign = c.val >= 0 ? "+" : "";
+      return `
+        <div class="contrib-row">
+          <span>${c.label}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%; background:${color};"></div></div>
+          <strong style="text-align:right; color:${color};">${sign}${c.val.toFixed(2)} m</strong>
+        </div>`;
+    }).join("");
+
+    const warnings = [];
+    const [tLo, tHi] = w.valid_temp_range_c || [24, 36];
+    if (temp < tLo || temp > tHi) {
+      warnings.push(`当前输入温度 ${temp.toFixed(1)}℃ 超出本模型有效区间 [${tLo}, ${tHi}]℃，结果仅供参考。`);
+    }
+    if (w.is_demo_weights) {
+      warnings.push("当前加载的是寒假前模拟调试权重（DEMO）；Day 8 用真实实验数据运行 train_model.py 后将自动切换为正式权重。");
+    }
+    const wb = document.getElementById("warnBox");
+    if (warnings.length > 0) {
+      wb.style.display = "block";
+      wb.innerHTML = warnings.map(t => `<div>• ${t}</div>`).join("");
+    } else {
+      wb.style.display = "none";
+    }
+  }
+
+  function renderHeaderMeta() {
+    const w = ACTIVE_WEIGHTS;
+    const badge = document.getElementById("weightBadge");
+    if (w.is_demo_weights) {
+      badge.className = "badge badge-demo";
+      badge.textContent = "DEMO WEIGHTS（模拟调试权重）";
+    } else {
+      badge.className = "badge badge-real";
+      badge.textContent = "REAL WEIGHTS（寒假实测权重）";
+    }
+    document.getElementById("modelMeta").textContent =
+      `版本 ${w.model_version} · α=${w.alpha} · LOGO CV MAE=${Number(w.cv_mae_minutes).toFixed(2)} min`;
+  }
+
+  ["inTemp", "inH0", "inHMid", "inHEarly", "inElapsed"].forEach(id => {
+    document.getElementById(id).addEventListener("input", updatePrediction);
+  });
+
+  fetch("models/model_weights.json")
+    .then(r => { if (!r.ok) throw new Error("fetch failed"); return r.json(); })
+    .then(data => { ACTIVE_WEIGHTS = data; renderHeaderMeta(); updatePrediction(); })
+    .catch(() => { ACTIVE_WEIGHTS = FALLBACK_WEIGHTS; renderHeaderMeta(); updatePrediction(); });
+</script>
+</body>
+</html>
